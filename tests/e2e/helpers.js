@@ -7,12 +7,13 @@ export const { chromium } = require('playwright');
 let base = '';
 export const setBase = url => { base = url; };
 
-/** Abre la app con el reloj fijo; si hay `state`, lo guarda en IndexedDB y recarga. */
-export async function openApp(browser, { viewport = { width: 412, height: 870 }, now = '2026-12-18T10:00:00', state = null, hash = '' } = {}) {
+/** Abre la app con el reloj fijo (o instalado, con `install`); si hay `state`, lo guarda en IndexedDB y recarga. */
+export async function openApp(browser, { viewport = { width: 412, height: 870 }, now = '2026-12-18T10:00:00', state = null, hash = '', install = false } = {}) {
   const context = await browser.newContext({ viewport, hasTouch: true, locale: 'es-ES' });
   const page = await context.newPage();
   page.on('pageerror', e => { page.errors = [...(page.errors || []), e]; });
-  await page.clock.setFixedTime(new Date(now));
+  // install: relojes falsos que se adelantan a mano (medianoche); si no, solo la hora fija.
+  if (install) await page.clock.install({ time: new Date(now) }); else await page.clock.setFixedTime(new Date(now));
   await page.goto(base + hash);
   await ready(page);
   if (state) {

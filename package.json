@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"tests/unit/**/*.test.js\"",
-    "e2e": "node --test --test-concurrency=1 \"tests/e2e/**/*.test.js\""
+    "e2e": "node --test --test-concurrency=1 --test-timeout=90000 \"tests/e2e/**/*.test.js\""
   }
 }
