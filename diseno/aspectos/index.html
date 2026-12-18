@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspectos para Gastos</title>
+<meta name="claude:search" content="Comparación de cinco aspectos para una app móvil de apuntar gastos, con la misma estructura: qué es, precio a la derecha y globos de grupos. Cada uno es una pantalla que se puede probar: etiqueta amarilla de súper, ticket de compra con borde cortado, libreta de cuadros con boli azul, etiqueta de cartón con sello rojo y azul cobalto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1013);--ink:light-dark(#111318,#eef0f3);--mute:light-dark(#555a63,#a7aeb8);--chip:light-dark(#111318,#eef0f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{padding:clamp(24px,4vw,44px) max(5vw,16px) 4px;max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:850;letter-spacing:-.02em;margin:0 0 12px}
+header p{margin:0;max-width:64ch;color:var(--mute);font-size:17px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:340px;gap:clamp(20px,3vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(5vw,16px) 10px;scrollbar-width:thin}
+.card{scroll-snap-align:center;display:flex;flex-direction:column}
+.ph{width:340px;height:700px;border-radius:44px;background:#1c1c1e;padding:10px;box-shadow:0 24px 48px -22px rgba(0,0,0,.5),inset 0 0 0 2px #3a3a3c}
+.ph iframe{display:block;width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.desc{padding:18px 4px 0}
+.desc h2{font-size:23px;line-height:1.1;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tagl{font-size:13px;font-weight:650;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--bg)}
+.tagl.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.desc p{margin:0 0 8px}
+.desc .from{color:var(--mute);font-size:15px}
+.desc .risk{color:var(--mute);font-size:15px}
+.sw{display:flex;gap:6px;margin:4px 0 10px}
+.sw i{width:24px;height:24px;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+.ctl{display:flex;gap:10px;justify-content:center;padding:14px 16px 4px}
+.ctl button{font:600 16px/1 Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.note{text-align:center;color:var(--mute);font-size:14px;margin:8px 16px 36px}
+button:focus-visible,.rail:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+ <h1>Cinco aspectos para Gastos</h1>
+ <p>Todos tienen la misma estructura: qué es, precio a la derecha y globos de grupos. Cambian los colores, la letra y un detalle propio de cada uno. Puedes probarlos: escribe, pon un precio y toca un grupo.</p>
+</header>
+<div class="rail" id="rail" tabindex="0" aria-label="Aspectos">
+ <section class="card">
+  <div class="ph"><iframe src="app.html#ticket" title="Aspecto Ticket de compra" loading="lazy"></iframe></div>
+  <div class="desc">
+   <h2>Ticket de compra <span class="tagl">Mi favorita</span></h2>
+   <p>Papel blanco de ticket con el borde de abajo cortado en picos, sobre un gris de mostrador. Los precios van en letra de caja registradora, con todas las cifras del mismo ancho, así que en la lista quedan perfectamente alineados.</p>
+   <div class="sw"><i style="--s:#ffffff"></i><i style="--s:#e5e6e9"></i><i style="--s:#1c1c1e"></i><i style="--s:#9fe0b4"></i></div>
+   <p class="from">De dónde sale: el ticket que te dan justo cuando pagas, el momento en que apuntas.</p>
+   <p class="risk"><b>Lo malo:</b> la letra de caja es menos cómoda para leer descripciones largas.</p>
+  </div>
+ </section>
+ <section class="card">
+  <div class="ph"><iframe src="app.html#libreta" title="Aspecto Libreta de cuadros" loading="lazy"></iframe></div>
+  <div class="desc">
+   <h2>Libreta de cuadros</h2>
+   <p>Escribes directamente sobre un cuaderno de cuadritos, en azul de boli. El precio va subrayado con doble raya roja, como un total en una libreta de cuentas.</p>
+   <div class="sw"><i style="--s:#ffffff"></i><i style="--s:#dfe7f4"></i><i style="--s:#1f3a93"></i><i style="--s:#d62828"></i></div>
+   <p class="from">De dónde sale: la libreta de cuentas de casa y el boli azul de toda la vida.</p>
+   <p class="risk"><b>Lo malo:</b> la cuadrícula del fondo puede cansar a la larga, y es la menos «app» de todas.</p>
+  </div>
+ </section>
+ <section class="card">
+  <div class="ph"><iframe src="app.html#sello" title="Aspecto Sello" loading="lazy"></iframe></div>
+  <div class="desc">
+   <h2>Sello</h2>
+   <p>Una etiqueta de cartón marrón, con números de plantilla como los de las cajas de envío. Al tocar el grupo cae un sello rojo de «Apuntado» encima antes de vaciarse.</p>
+   <div class="sw"><i style="--s:#cfab7c"></i><i style="--s:#22170b"></i><i style="--s:#ffffff"></i><i style="--s:#b3261e"></i></div>
+   <p class="from">De dónde sale: los sobres de papel de estraza donde se guardaba el dinero de cada cosa.</p>
+   <p class="risk"><b>Lo malo:</b> el sello hace que apuntar tarde medio segundo más. Se puede acelerar o quitar si cansa.</p>
+  </div>
+ </section>
+ <section class="card">
+  <div class="ph"><iframe src="app.html#cobalto" title="Aspecto Azul cobalto" loading="lazy"></iframe></div>
+  <div class="desc">
+   <h2>Azul cobalto</h2>
+   <p>La etiqueta es de un azul intenso con letra blanca, sobre fondo blanco. Limpio, fresco y tranquilo.</p>
+   <div class="sw"><i style="--s:#1a3d9c"></i><i style="--s:#ffffff"></i><i style="--s:#0f1f4d"></i><i style="--s:#eef2fa"></i></div>
+   <p class="from">De dónde sale: el azul de los azulejos y la loza de cocina.</p>
+   <p class="risk"><b>Lo malo:</b> el azul recuerda a las apps de los bancos.</p>
+  </div>
+ </section>
+ <section class="card">
+  <div class="ph"><iframe src="app.html" title="Aspecto actual, etiqueta del súper" loading="lazy"></iframe></div>
+  <div class="desc">
+   <h2>Etiqueta del súper <span class="tagl o">La actual</span></h2>
+   <p>La que ya conoces: la etiqueta amarilla del precio de la estantería, en blanco y negro alrededor.</p>
+   <div class="sw"><i style="--s:#ffd60a"></i><i style="--s:#000000"></i><i style="--s:#ffffff"></i><i style="--s:#f1f1f1"></i></div>
+   <p class="risk"><b>Lo malo:</b> el amarillo llama mucho la atención cada vez que abres la app.</p>
+  </div>
+ </section>
+</div>
+<div class="ctl"><button type="button" id="prev">Anterior</button><button type="button" id="next">Siguiente</button></div>
+<p class="note">Gastos de ejemplo, inventados. Las pruebas no guardan nada.</p>
+<script>
+{
+const rail=document.getElementById('rail');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const step=d=>{const c=rail.querySelector('.card');const w=c.offsetWidth+parseFloat(getComputedStyle(rail).columnGap||0);rail.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'});};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+}
+</script>
+</body>
+</html>

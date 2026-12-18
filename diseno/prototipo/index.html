@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba de apuntar gastos</title>
+<meta name="claude:search" content="Prototipo para probar en el móvil una app minimalista de apuntar gastos sobre fondo gris niebla. Escribes qué es y el precio, eliges un grupo, que se coloca bajo el precio junto a un botón para cambiarlo y otro para guardar. Arriba eliges semana o mes y ves su total; se pasa entre apuntar, la lista de gastos y el resumen deslizando a los lados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#0a0a0a,#f0f0f0);--mute:light-dark(#5f5f5f,#a3a3a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif}
+.page{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;max-width:1100px;margin:auto;padding:32px max(5vw,16px);min-height:100%}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:0 0 14px}
+.intro p,.intro li{font-size:17px;max-width:52ch}
+.intro p{margin:0 0 12px}
+.intro ul{margin:0 0 12px;padding-left:1.1em}
+.intro li{margin-bottom:6px}
+.note{color:var(--mute);font-size:14px}
+.ph{width:360px;height:740px;border-radius:46px;background:#1c1c1e;padding:10px;box-shadow:0 24px 48px -20px rgba(0,0,0,.45),inset 0 0 0 2px #3a3a3c}
+.ph iframe{display:block;width:100%;height:100%;border:0;border-radius:36px;background:#f1f2f4}
+@media(max-width:720px){
+ .page{display:block;padding:0;height:100%}
+ .intro{display:none}
+ .ph{width:auto;height:100%;border-radius:0;padding:0;box-shadow:none;background:none}
+ .ph iframe{border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="page">
+ <div class="intro">
+  <h1>Apuntar, en limpio</h1>
+  <p>Tocas «Qué es», escribes, pones el precio y tocas el grupo. Los demás se desvanecen, el elegido se coloca bajo el precio y a su lado salen ↺, por si te has equivocado de grupo, y Guardar.</p>
+  <ul>
+   <li>Al guardar desaparece todo, se dibuja un círculo verde y luego el tick, y la etiqueta vuelve vacía con un pequeño rebote.</li>
+   <li>«Hoy» abre un menú: Hoy, Ayer, Otro día o Cada mes. Cada mes te deja elegir el día (el 1 viene marcado); el gasto se repite ese día todos los meses y lleva el símbolo de repetir en la lista.</li>
+   <li>En Gastos, toca un gasto para editarlo ahí mismo: precio, día (toca el día para el calendario), descripción o grupo (toca el lápiz para ver los demás). También puedes borrarlo o, si es fijo, dejar de repetirlo.</li>
+   <li>En Mes, Gastos y Resumen muestran también los meses anteriores, cada uno con su nombre y total: primero los 3 últimos y «Ver más» carga otros 3.</li>
+   <li>Arriba del Resumen, un gráfico de columnas finas con el total de cada mes (3 meses, 6 meses o 1 año). Toca una columna: el gráfico se queda fijo arriba y los resúmenes suben hasta ese mes. Si deslizas tú, se mueve todo.</li>
+   <li>Al final de Resumen, «Fijos» abre la lista de todos los fijos; tocando uno puedes dejar de repetirlo.</li>
+   <li>Intro en el precio también guarda, si ya has elegido grupo.</li>
+   <li>Arriba eliges Semana o Mes y ves su total; Gastos y Resumen muestran ese mismo periodo.</li>
+   <li>Puedes pasar entre Apuntar, Gastos y Resumen deslizando el dedo a los lados.</li>
+  </ul>
+  <p class="note">Gastos de ejemplo, inventados. Es una prueba: no guarda nada.</p>
+ </div>
+ <div class="ph"><iframe src="app.html" title="Gastos"></iframe></div>
+</div>
+</body>
+</html>

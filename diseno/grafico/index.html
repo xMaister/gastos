@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gráfico de meses</title>
+<meta name="claude:search" content="Tres maquetas de un gráfico de gasto por mes para el resumen de una app de gastos minimalista: columnas, línea con área y lista de meses con barras finas. Se puede elegir 3 meses, 6 meses o 1 año, y tocar un mes para ver su importe. Este mes va destacado en negro y el resto en gris, con la media en línea discontinua.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#0a0a0a,#f0f0f0);--mute:light-dark(#5f5f5f,#a3a3a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+header{padding:clamp(24px,4vw,44px) max(5vw,16px) 4px;max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:0 0 12px}
+header p{margin:0;max-width:62ch;color:var(--mute);font-size:17px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:340px;gap:clamp(20px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(5vw,16px) 10px;justify-content:start;scrollbar-width:thin}
+@media(min-width:1180px){.rail{justify-content:center}}
+.card{scroll-snap-align:center}
+.ph{width:340px;height:700px;border-radius:44px;background:#1c1c1e;padding:10px;box-shadow:0 24px 48px -22px rgba(0,0,0,.5),inset 0 0 0 2px #3a3a3c}
+.ph iframe{display:block;width:100%;height:100%;border:0;border-radius:34px;background:#f1f2f4}
+.desc{padding:18px 4px 0;width:340px}
+.desc h2{font-size:22px;line-height:1.15;font-weight:500;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tagl{font-size:13px;padding:2px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink)}
+.desc p{margin:0 0 8px}
+.desc .t{color:var(--mute);font-size:15px}
+.ctl{display:flex;gap:10px;justify-content:center;padding:14px 16px 4px}
+.ctl button{font:400 16px/1 Geist,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+@media(min-width:1180px){.ctl{display:none}}
+.note{text-align:center;color:var(--mute);font-size:14px;margin:8px 16px 36px}
+button:focus-visible,.rail:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+ <h1>Gráfico de meses</h1>
+ <p>Tres formas de ver de un vistazo cuánto gastas cada mes, arriba del Resumen. Elige 3 meses, 6 meses (de entrada) o 1 año, y toca un mes para ver su importe. Este mes va en negro; la línea discontinua es la media de los meses ya cerrados.</p>
+</header>
+<div class="rail" id="rail" tabindex="0" aria-label="Opciones de gráfico">
+ <section class="card">
+  <div class="ph"><iframe src="app.html#view=resumen&amp;per=mes&amp;ch=a" title="Columnas" loading="lazy"></iframe></div>
+  <div class="desc">
+   <h2>Columnas <span class="tagl">Mi favorita</span></h2>
+   <p>Una columna por mes, finas y con esquinas suaves. Este mes en negro, el resto en gris. Toca una columna para ver su importe.</p>
+   <p class="t">La más fácil de leer: se compara la altura de un vistazo.</p>
+  </div>
+ </section>
+ <section class="card">
+  <div class="ph"><iframe src="app.html#view=resumen&amp;per=mes&amp;ch=b" title="Línea" loading="lazy"></iframe></div>
+  <div class="desc">
+   <h2>Línea</h2>
+   <p>Una línea fina con los puntos de cada mes y un velo gris debajo. Toca o arrastra el dedo por el gráfico para ver cada mes.</p>
+   <p class="t">La que mejor enseña si vas subiendo o bajando.</p>
+  </div>
+ </section>
+ <section class="card">
+  <div class="ph"><iframe src="app.html#view=resumen&amp;per=mes&amp;ch=c" title="Lista de meses" loading="lazy"></iframe></div>
+  <div class="desc">
+   <h2>Lista de meses</h2>
+   <p>Cada mes en una fila con su nombre, una barra fina y el importe, como la lista de grupos de abajo.</p>
+   <p class="t">Lee los importes sin tocar nada; con 1 año ocupa más.</p>
+  </div>
+ </section>
+</div>
+<div class="ctl"><button type="button" id="prev">Anterior</button><button type="button" id="next">Siguiente</button></div>
+<p class="note">Gastos de ejemplo, inventados. Las pruebas no guardan nada.</p>
+<script>
+{
+const rail=document.getElementById('rail');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const step=d=>{const c=rail.querySelector('.card');const w=c.offsetWidth+parseFloat(getComputedStyle(rail).columnGap||0);rail.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'});};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+}
+</script>
+</body>
+</html>

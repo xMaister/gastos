@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos fijos en Gastos</title>
+<meta name="claude:search" content="Maquetas de tres formas de añadir gastos fijos que se apuntan solos cada mes a una app minimalista de gastos sobre fondo gris niebla: marcarlo al apuntar desde la etiqueta, una tarjeta de fijos en el resumen y marcarlo desde la lista de gastos. Cada opción se ve en dos pantallas de móvil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#0a0a0a,#f0f0f0);--mute:light-dark(#5f5f5f,#a3a3a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+header,.opt{max-width:1240px;margin:auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{padding-top:clamp(24px,4vw,44px)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:0 0 12px}
+header p{margin:0;max-width:64ch;color:var(--mute);font-size:17px}
+.opt{display:grid;grid-template-columns:minmax(0,340px) auto;gap:24px 40px;align-items:start;padding-top:40px;padding-bottom:8px}
+.opt+.opt{border-top:1px solid light-dark(#ececec,#222);margin-top:32px}
+.opt h2{font-size:24px;font-weight:500;letter-spacing:-.01em;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tagl{font-size:13px;padding:2px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink)}
+.opt p{margin:0 0 10px}
+.opt .m{color:var(--mute);font-size:15px}
+.phones{display:flex;gap:24px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory}
+.phones>figure{margin:0;scroll-snap-align:start;flex:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:300px}
+@media(max-width:900px){.opt{grid-template-columns:minmax(0,1fr)}}
+
+/* maqueta del móvil (mismo sistema que la app: Niebla) */
+.ph{width:300px;height:620px;border-radius:42px;background:#1c1c1e;padding:9px;box-shadow:0 22px 44px -22px rgba(0,0,0,.5),inset 0 0 0 2px #3a3a3c}
+.s{--g:#f1f2f4;--w:#fff;--k:#0a0a0a;--mu:#737373;--line:#e6e8eb;height:100%;border-radius:33px;overflow:hidden;background:var(--g);color:var(--k);display:flex;flex-direction:column;position:relative;font-size:15px;font-feature-settings:"tnum";color-scheme:light}
+.top{background:var(--w);border-bottom:1px solid var(--line);padding:9px 14px 14px;flex:none}
+.seg{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--g)}
+.seg span{flex:1;text-align:center;line-height:32px;border-radius:8px;font-size:13.5px;color:var(--mu)}
+.seg span.on{background:var(--w);color:var(--k);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.per{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.per .seg{padding:2px;border-radius:9px}.per .seg span{flex:none;padding:0 12px;line-height:28px;font-size:13px}
+.per b{font-weight:400;font-size:23px;letter-spacing:-.02em}
+.body{flex:1;overflow:hidden;padding:14px}
+.center{display:flex;flex-direction:column;justify-content:center;gap:22px}
+.tag{background:var(--w);border-radius:18px;padding:2px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);position:relative}
+.f{display:flex;align-items:center;gap:6px;padding:11px 0 9px}
+.f+.f{border-top:1px solid var(--line)}
+.f .t{flex:1;font-size:17px}
+.f.pr{justify-content:flex-end;gap:6px}
+.f.pr .n{font-size:40px;font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.f.pr .e{font-size:20px;font-weight:300;color:var(--mu)}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;line-height:26px;padding:0 10px;font-size:12.5px;white-space:nowrap}
+.chip.on{background:var(--k);color:var(--w);border-color:var(--k)}
+.chip svg{width:13px;height:13px}
+.pop{position:absolute;right:10px;bottom:calc(100% - 6px);z-index:2;background:var(--w);border-radius:14px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 14px 32px -10px rgba(0,0,0,.25);padding:6px;width:170px}
+.pop div{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;font-size:14px}
+.pop div.on{background:var(--g)}
+.pop svg{width:15px;height:15px;color:var(--mu)}
+.pop small{margin-left:auto;color:var(--mu);font-size:12px}
+.pick{display:flex;gap:7px;align-items:center}
+.g{display:inline-flex;align-items:center;gap:8px;background:var(--w);border-radius:11px;line-height:40px;padding:0 13px 0 12px;font-size:14px;white-space:nowrap}
+.g i,.dot{width:8px;height:8px;border-radius:50%;background:var(--d);flex:none;display:inline-block}
+.g.sel{box-shadow:inset 0 0 0 1.5px var(--d)}
+.re{width:42px;height:42px;border-radius:11px;background:var(--w);box-shadow:inset 0 0 0 1px #cfd2d6;display:flex;align-items:center;justify-content:center;flex:none}
+.re svg{width:18px;height:18px}
+.save{flex:1;line-height:42px;border-radius:11px;background:var(--k);color:#fff;text-align:center;font-weight:500}
+.dh{display:flex;justify-content:space-between;padding:8px 4px 7px;font-size:12px;color:var(--mu)}
+.dh b{font-weight:400;color:var(--k)}
+.card{background:var(--w);border-radius:15px;overflow:hidden;margin-bottom:12px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 14px}
+.it+.it{border-top:1px solid var(--line)}
+.it .mm{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+.it .mm svg{width:13px;height:13px;color:var(--mu);flex:none}
+.it .sub{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px;margin-top:1px}
+.it .sub .dot{width:6px;height:6px}
+.it.wait{color:var(--mu)}
+.ttl{display:flex;justify-content:space-between;align-items:baseline;padding:13px 14px 4px}
+.ttl span{font-size:13px;color:var(--mu)}
+.ttl b{font-weight:400;font-size:17px}
+.add{padding:11px 14px;border-top:1px solid var(--line);color:var(--mu);font-size:14px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:11px 14px}
+.rr+.rr{border-top:1px solid var(--line)}
+.rr .bar{grid-column:1/-1;height:4px;border-radius:4px;background:var(--g)}
+.rr .bar b{display:block;height:100%;border-radius:4px;background:var(--d)}
+.dim{position:absolute;inset:0;background:rgba(10,10,10,.28);z-index:3}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--w);border-radius:22px 22px 0 0;padding:10px 16px 20px}
+.sheet .grab{width:36px;height:4px;border-radius:4px;background:#d9dbdf;margin:0 auto 14px}
+.sheet .row{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;font-size:15px}
+.sheet .row+.row{border-top:1px solid var(--line)}
+.sheet .row small{color:var(--mu);font-size:12.5px;display:block}
+.sw{width:42px;height:26px;border-radius:13px;background:var(--k);position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.red{color:#c62828}
+.sh-tag{border:1px solid var(--line);border-radius:16px;padding:2px 14px;margin-bottom:14px}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.days span{width:32px;line-height:32px;text-align:center;border-radius:9px;background:var(--g);font-size:13px}
+.days span.on{background:var(--k);color:#fff}
+.gs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.gs .g{background:var(--g);line-height:34px;font-size:13px}
+.gs .g.sel{background:var(--w)}
+.lab{font-size:12px;color:var(--mu);margin:0 2px 8px}
+.toast{position:absolute;left:10px;right:10px;bottom:12px;background:var(--k);color:#fff;border-radius:13px;padding:11px 14px;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.toast svg{width:14px;height:14px}
+</style>
+</head>
+<body>
+<header>
+ <h1>Gastos fijos</h1>
+ <p>Tres formas de que el alquiler, la luz o Netflix se apunten solos cada mes, en el estilo de la app. Son maquetas para ver dónde iría cada cosa; los importes son de ejemplo.</p>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="rep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+ <symbol id="rot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+</svg>
+
+<!-- Opción A -->
+<section class="opt">
+ <div>
+  <h2>A. Al apuntar <span class="tagl">Mi favorita</span></h2>
+  <p>El botón «Hoy» de la etiqueta abre un menú pequeño: Hoy, Ayer, Otro día o <b>Cada mes</b>. Si eliges Cada mes, el gasto se apunta ahora y se repite solo ese mismo día todos los meses.</p>
+  <p>En la lista, los fijos llevan el símbolo de repetir. Tocando uno puedes dejar de repetirlo.</p>
+  <p class="m">No añade pantallas: se hace en el mismo sitio y con los mismos gestos de siempre.</p>
+ </div>
+ <div class="phones">
+  <figure>
+   <div class="ph"><div class="s">
+    <div class="top"><div class="seg"><span class="on">Apuntar</span><span>Gastos</span><span>Resumen</span></div>
+     <div class="per"><div class="seg"><span class="on">Semana</span><span>Mes</span></div><b>113,80 €</b></div></div>
+    <div class="body center">
+     <div class="tag">
+      <div class="f"><span class="t">Luz</span><span class="chip on"><svg><use href="#rep"/></svg>Cada mes</span></div>
+      <div class="f pr"><span class="n">64,20</span><span class="e">€</span></div>
+      <div class="pop">
+       <div>Hoy</div><div>Ayer</div><div><svg><use href="#cal"/></svg>Otro día</div>
+       <div class="on"><svg><use href="#rep"/></svg>Cada mes<small>día 18</small></div>
+      </div>
+     </div>
+     <div class="pick"><span class="g sel" style="--d:#ea580c"><i></i>Casa</span><span class="re"><svg><use href="#rot"/></svg></span><span class="save">Guardar</span></div>
+    </div>
+   </div></div>
+   <figcaption>El menú de la fecha, con «Cada mes» elegido.</figcaption>
+  </figure>
+  <figure>
+   <div class="ph"><div class="s">
+    <div class="top"><div class="seg"><span>Apuntar</span><span class="on">Gastos</span><span>Resumen</span></div>
+     <div class="per"><div class="seg"><span class="on">Semana</span><span>Mes</span></div><b>178,00 €</b></div></div>
+    <div class="body">
+     <div class="dh"><span>Hoy</span><b>66,00 €</b></div>
+     <div class="card">
+      <div class="it"><div><div class="mm">Luz<svg><use href="#rep"/></svg></div><div class="sub"><span class="dot" style="--d:#ea580c"></span>Casa</div></div><span>64,20 €</span></div>
+      <div class="it"><div><div class="mm">Café</div><div class="sub"><span class="dot" style="--d:#dc2626"></span>Comer fuera</div></div><span>1,80 €</span></div>
+     </div>
+     <div class="dh"><span>Ayer</span><b>26,70 €</b></div>
+     <div class="card">
+      <div class="it"><div><div class="mm">Mercadona</div><div class="sub"><span class="dot" style="--d:#16a34a"></span>Súper</div></div><span>23,40 €</span></div>
+      <div class="it"><div><div class="mm">Café</div><div class="sub"><span class="dot" style="--d:#dc2626"></span>Comer fuera</div></div><span>1,80 €</span></div>
+      <div class="it"><div><div class="mm">Metro</div><div class="sub"><span class="dot" style="--d:#2563eb"></span>Transporte</div></div><span>1,50 €</span></div>
+     </div>
+    </div>
+   </div></div>
+   <figcaption>En la lista, el fijo lleva el símbolo de repetir.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<!-- Opción B -->
+<section class="opt">
+ <div>
+  <h2>B. En Resumen</h2>
+  <p>Arriba del Resumen, una tarjeta «Fijos» con todos los fijos, su día y lo que suman al mes. Los que ya se han apuntado este mes van en negro y los que faltan, en gris. «+ Añadir fijo» abre una hoja con qué es, precio, día del mes y grupo.</p>
+  <p class="m">Lo ves todo junto, pero es otro sitio y otro formulario distinto del de apuntar.</p>
+ </div>
+ <div class="phones">
+  <figure>
+   <div class="ph"><div class="s">
+    <div class="top"><div class="seg"><span>Apuntar</span><span>Gastos</span><span class="on">Resumen</span></div>
+     <div class="per"><div class="seg"><span>Semana</span><span class="on">Mes</span></div><b>491,19 €</b></div></div>
+    <div class="body">
+     <div class="card">
+      <div class="ttl"><span>Fijos</span><b>128,19 €</b></div>
+      <div class="it"><div><div class="mm">Gimnasio</div><div class="sub">Día 1</div></div><span>35,00 €</span></div>
+      <div class="it"><div><div class="mm">Luz</div><div class="sub">Día 5</div></div><span>64,20 €</span></div>
+      <div class="it"><div><div class="mm">Netflix</div><div class="sub">Día 12</div></div><span>13,99 €</span></div>
+      <div class="it wait"><div><div class="mm">Móvil</div><div class="sub">Día 20</div></div><span>15,00 €</span></div>
+      <div class="add">+ Añadir fijo</div>
+     </div>
+     <div class="card">
+      <div class="rr"><span><span class="dot" style="--d:#dc2626"></span>&nbsp; Comer fuera</span><span>99,60 €</span><span class="bar"><b style="width:100%;--d:#dc2626"></b></span></div>
+      <div class="rr"><span><span class="dot" style="--d:#16a34a"></span>&nbsp; Súper</span><span>90,15 €</span><span class="bar"><b style="width:90%;--d:#16a34a"></b></span></div>
+     </div>
+    </div>
+   </div></div>
+   <figcaption>La tarjeta de fijos, encima del resumen por grupos.</figcaption>
+  </figure>
+  <figure>
+   <div class="ph"><div class="s">
+    <div class="top"><div class="seg"><span>Apuntar</span><span>Gastos</span><span class="on">Resumen</span></div>
+     <div class="per"><div class="seg"><span>Semana</span><span class="on">Mes</span></div><b>491,19 €</b></div></div>
+    <div class="body"></div>
+    <div class="dim"></div>
+    <div class="sheet">
+     <div class="grab"></div>
+     <div class="sh-tag">
+      <div class="f"><span class="t">Seguro de la moto</span></div>
+      <div class="f pr"><span class="n">22,50</span><span class="e">€</span></div>
+     </div>
+     <p class="lab">Día de cada mes</p>
+     <div class="days"><span>1</span><span>5</span><span class="on">10</span><span>15</span><span>20</span><span>…</span></div>
+     <div class="gs"><span class="g"><i style="--d:#16a34a"></i>Súper</span><span class="g"><i style="--d:#2563eb"></i>Transporte</span><span class="g sel" style="--d:#64748b"><i></i>Otros</span><span class="g"><i style="--d:#ea580c"></i>Casa</span></div>
+     <div class="save">Guardar fijo</div>
+    </div>
+   </div></div>
+   <figcaption>La hoja para añadir un fijo.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<!-- Opción C -->
+<section class="opt">
+ <div>
+  <h2>C. Desde la lista</h2>
+  <p>Apuntas el gasto como siempre. Luego, en Gastos, lo tocas y en la hoja que sale activas «Repetir cada mes» (la misma hoja de editar y borrar). Los fijos que aún no han llegado este mes aparecen arriba de la lista, en gris.</p>
+  <p class="m">No cambia la pantalla de apuntar, pero convertirlo en fijo es un paso aparte.</p>
+ </div>
+ <div class="phones">
+  <figure>
+   <div class="ph"><div class="s">
+    <div class="top"><div class="seg"><span>Apuntar</span><span class="on">Gastos</span><span>Resumen</span></div>
+     <div class="per"><div class="seg"><span class="on">Semana</span><span>Mes</span></div><b>178,00 €</b></div></div>
+    <div class="body">
+     <div class="dh"><span>Hoy</span><b>66,00 €</b></div>
+     <div class="card"><div class="it"><div><div class="mm">Luz</div><div class="sub"><span class="dot" style="--d:#ea580c"></span>Casa</div></div><span>64,20 €</span></div></div>
+    </div>
+    <div class="dim"></div>
+    <div class="sheet">
+     <div class="grab"></div>
+     <div class="row"><span>Luz<small>Casa, hoy</small></span><span>64,20 €</span></div>
+     <div class="row"><span>Repetir cada mes<small>El día 18</small></span><span class="sw"></span></div>
+     <div class="row"><span>Editar</span></div>
+     <div class="row red"><span>Borrar</span></div>
+    </div>
+   </div></div>
+   <figcaption>Al tocar un gasto: repetir, editar o borrar.</figcaption>
+  </figure>
+  <figure>
+   <div class="ph"><div class="s">
+    <div class="top"><div class="seg"><span>Apuntar</span><span class="on">Gastos</span><span>Resumen</span></div>
+     <div class="per"><div class="seg"><span>Semana</span><span class="on">Mes</span></div><b>363,30 €</b></div></div>
+    <div class="body">
+     <div class="dh"><span>Próximos fijos</span><b>15,00 €</b></div>
+     <div class="card"><div class="it wait"><div><div class="mm">Móvil<svg><use href="#rep"/></svg></div><div class="sub">El día 20</div></div><span>15,00 €</span></div></div>
+     <div class="dh"><span>Hoy</span><b>1,80 €</b></div>
+     <div class="card"><div class="it"><div><div class="mm">Café</div><div class="sub"><span class="dot" style="--d:#dc2626"></span>Comer fuera</div></div><span>1,80 €</span></div></div>
+     <div class="dh"><span>Ayer</span><b>26,70 €</b></div>
+     <div class="card">
+      <div class="it"><div><div class="mm">Mercadona</div><div class="sub"><span class="dot" style="--d:#16a34a"></span>Súper</div></div><span>23,40 €</span></div>
+      <div class="it"><div><div class="mm">Café</div><div class="sub"><span class="dot" style="--d:#dc2626"></span>Comer fuera</div></div><span>1,80 €</span></div>
+     </div>
+    </div>
+   </div></div>
+   <figcaption>Los fijos que faltan este mes, arriba en gris.</figcaption>
+  </figure>
+ </div>
+</section>
+<p style="text-align:center;color:var(--mute);font-size:14px;margin:24px 16px 40px">Maquetas con importes de ejemplo.</p>
+</body>
+</html>
