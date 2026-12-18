@@ -184,7 +184,7 @@ svg{display:block}
 .res .card{padding:4px 16px}
 .res>.mh2:first-child,.res>.anc:first-child+.mh2{margin-top:-22px}
 .res .mh2+.card{margin-top:10px}
-.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:14px 0}
+.rr{width:100%;border:0;background:none;text-align:left;color:inherit;font-size:16px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:14px 0}
 .rr+.rr{border-top:1px solid var(--line)}
 .rr .n{display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}
 .rr .n i{width:8px;height:8px;border-radius:50%;background:var(--d);flex:none}
