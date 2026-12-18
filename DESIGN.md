@@ -224,6 +224,8 @@ Esquinas suaves y escalonadas por tamaño: etiqueta 20 px, hoja 22 px arriba, ta
 
 **Aviso.** Barra negra abajo, 4 s, con el punto del grupo, el texto y Deshacer en amarillo.
 
+**Aviso de error.** Franja roja (#c62828, texto blanco, 14 px) bajo la banda de arriba cuando no se puede guardar o abrir los datos. Dice qué pasa y qué hacer, y se va sola en cuanto un guardado sale bien. Es el único uso del rojo como fondo.
+
 **Efecto al guardar (gesto propio).** La etiqueta y los grupos se funden (216 ms), se dibuja un círculo verde de trazo fino (360 ms), vibra 20 ms, se dibuja el tick (264 ms), pausa (240 ms), sale (216 ms) y la etiqueta vuelve con un rebote suave (504 ms). Con movimiento reducido, nada se anima.
 
 **Foco.** Anillo de 2 px #2563eb con 2 px de separación en botones, filas, columnas del gráfico y etiquetas con selectores; los campos de texto muestran el cursor.
@@ -242,13 +244,13 @@ Esquinas suaves y escalonadas por tamaño: etiqueta 20 px, hoja 22 px arriba, ta
 - **Don't** añadir textos de ayuda, tutoriales o explicaciones; las únicas pistas son los textos grises de los campos.
 - **Don't** usar negritas, fondos de color en tarjetas ni más de una sombra en reposo.
 - **Don't** añadir líneas horizontales ni cantidades en el eje del gráfico.
-- **Don't** usar el verde, el amarillo o el rojo fuera de guardar, deshacer y borrar.
+- **Don't** usar el verde, el amarillo o el rojo fuera de guardar, deshacer, borrar y el aviso de error.
 
 ## Revisión final
 
 Revisión de acabado de Impeccable (finish reviewer y craft floor), hecha en línea en esta sesión. Capturas en `.impeccable/review/` (no se publican): 9 estados × 412 × 870 y 360 × 560 × claro y oscuro, a 2×, más `mobile.png` y `desktop.png`. Comprobaciones automáticas con `node tools/review.mjs` (contraste, recortes, zonas de toque, pesos, foco).
 
 - **Primera vuelta: `disposition: fix`.** Pestañas de sección de 38 px; "Qué es" y los campos de las hojas por debajo de 44 px; totales de columna y "media" a 3,1:1 (claro) y 4,1:1 (oscuro); Borrar a 3,0:1 en oscuro; columnas del gráfico sin teclado; el texto vacío de Fijos explicaba cómo crear uno; en el ordenador la app se estiraba a todo el ancho.
-- **Tras una tanda de correcciones: `disposition: ship`** para todo lo anterior. Las comprobaciones automáticas no dan ningún hallazgo y las pruebas pasan (36 unitarias y 47 en navegador).
+- **Tras una tanda de correcciones: `disposition: ship`** para todo lo anterior. Las comprobaciones automáticas no dan ningún hallazgo y las pruebas pasan (41 unitarias y 52 en navegador, tras la revisión de código).
 - **Fidelidad al prototipo aprobado:** fiel. Adaptaciones con motivo: línea del mes en 400 (regla sin negritas), gris tenue más oscuro (contraste), hojas de Fijos, Grupos y Copia, aviso de instalar y recordatorio de copia (todas del diseño aprobado), columna centrada en pantallas anchas.
 - **Procedencia de los gráficos rasterizados:** los iconos salen de `tools/make-icons.mjs`; la letra es Geist 1.10.0 (OFL, `app/fonts/OFL.txt`).
