@@ -149,7 +149,7 @@ Grises fríos y tinta, con el color reservado a los puntos de los grupos y a dos
 - **Columnas** (#d9dce0, elegida #a2a6ac): columnas del gráfico, eje izquierdo y línea de base.
 
 ### Señales
-- **Tick** (#1f9d55): el círculo y el tick al guardar, y el icono de la app.
+- **Tick** (#1f9d55): el círculo y el tick al guardar, y el punto del icono de la app.
 - **Deshacer** (#ffd60a): solo el botón Deshacer del aviso negro.
 - **Borrar** (#c62828; #ef5350 en oscuro): solo el texto de Borrar.
 
@@ -253,4 +253,4 @@ Revisión de acabado de Impeccable (finish reviewer y craft floor), hecha en lí
 - **Primera vuelta: `disposition: fix`.** Pestañas de sección de 38 px; "Qué es" y los campos de las hojas por debajo de 44 px; totales de columna y "media" a 3,1:1 (claro) y 4,1:1 (oscuro); Borrar a 3,0:1 en oscuro; columnas del gráfico sin teclado; el texto vacío de Fijos explicaba cómo crear uno; en el ordenador la app se estiraba a todo el ancho.
 - **Tras una tanda de correcciones: `disposition: ship`** para todo lo anterior. Las comprobaciones automáticas no dan ningún hallazgo y las pruebas pasan (41 unitarias y 52 en navegador, tras la revisión de código).
 - **Fidelidad al prototipo aprobado:** fiel. Adaptaciones con motivo: línea del mes en 400 (regla sin negritas), gris tenue más oscuro (contraste), hojas de Fijos, Grupos y Copia, aviso de instalar y recordatorio de copia (todas del diseño aprobado), columna centrada en pantallas anchas.
-- **Procedencia de los gráficos rasterizados:** los iconos salen de `tools/make-icons.mjs`; la letra es Geist 1.10.0 (OFL, `app/fonts/OFL.txt`).
+- **Procedencia de los gráficos rasterizados:** los iconos salen de `tools/make-icons.mjs` (propuesta A «Etiqueta», elegida por el usuario: la etiqueta de Apuntar con la línea de «Qué es», el € en Geist fina y el punto verde); la letra es Geist 1.10.0 (OFL, `app/fonts/OFL.txt`).
