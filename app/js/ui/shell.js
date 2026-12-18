@@ -6,12 +6,12 @@ import { reduceMotion, EASE_OUT } from './dom.js';
 
 /**
  * Banda de arriba (secciones, Semana/Mes y total) y paso entre secciones deslizando o tocando.
- * Completa `ctx` con period, page, shown, setPeriod, goTo, onPage, onPeriod, visibleMonth, drawTotal y toast.
+ * Completa `ctx` con period, page, shown, setPeriod, goTo, onPage, onPeriod, onRedraw, redraw, visibleMonth, drawTotal y toast.
  */
 export function mountShell(ctx) {
   const $ = id => document.getElementById(id);
   const pager = $('pager'), tot = $('tot');
-  const pageFns = [], periodFns = [];
+  const pageFns = [], periodFns = [], redrawFns = [];
   let totKey = '';
 
   Object.assign(ctx, {
@@ -20,6 +20,8 @@ export function mountShell(ctx) {
     toast: showToast,
     onPage(fn) { pageFns.push(fn); },
     onPeriod(fn) { periodFns.push(fn); },
+    onRedraw(fn) { redrawFns.push(fn); },
+    redraw() { redrawFns.forEach(fn => fn()); ctx.drawTotal(false); },
     drawTotal(animate) {
       const { expenses } = ctx.store.state, today = ctx.today();
       let k, val;
@@ -35,8 +37,8 @@ export function mountShell(ctx) {
       const changed = p !== ctx.period;
       ctx.period = p;
       document.querySelectorAll('#per button').forEach(b => { const on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-      if (changed) { ctx.shown = 3; periodFns.forEach(fn => fn(p)); }
-      ctx.drawTotal(false);
+      if (changed) { ctx.shown = 3; periodFns.forEach(fn => fn(p)); ctx.redraw(); }
+      else ctx.drawTotal(false);
     },
     goTo(i, { smooth = true } = {}) {
       pager.scrollTo({ left: i * pager.clientWidth, behavior: smooth && !reduceMotion() ? 'smooth' : 'auto' });

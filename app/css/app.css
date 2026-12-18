@@ -133,6 +133,9 @@ svg{display:block}
 .anc{display:block;height:0}
 .mh2{position:sticky;top:0;z-index:2;margin:28px -16px 0;padding:11px 20px 10px;background:var(--w);box-shadow:0 1px 0 var(--line);font-size:15px;font-weight:400;line-height:1.3}
 .list>.mh2:first-child,.list>.anc:first-child+.mh2{margin-top:-6px}
+.fltw{padding:16px 0 0}
+.flt{box-shadow:inset 0 0 0 1.5px var(--d)}
+.flt svg{width:14px;height:14px;color:var(--m);margin-left:2px}
 .more{display:block;width:100%;min-height:46px;margin:20px 0 4px;border:0;border-radius:12px;background:var(--w);font-size:15px;color:var(--k)}
 
 /* hoja inferior */
