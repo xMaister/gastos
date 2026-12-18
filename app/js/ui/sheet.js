@@ -35,4 +35,4 @@ export async function closeSheet() {
 }
 
 document.addEventListener('click', e => { if (e.target.id === 'dim') closeSheet(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && isSheetOpen() && !isDateMenuOpen()) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && isSheetOpen() && !isDateMenuOpen()) closeSheet(); });

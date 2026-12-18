@@ -74,5 +74,5 @@ document.addEventListener('change', e => {
   pick(v === today ? { t: 'hoy' } : v === addDays(today, -1) ? { t: 'ayer' } : { t: 'fecha', d: v });
 });
 document.addEventListener('pointerdown', e => { if (open && !e.target.closest('#menu') && !open.anchor.contains(e.target)) closeDateMenu(); });
-document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { const a = open.anchor; closeDateMenu(); a.focus?.(); } });
+document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { e.preventDefault(); const a = open.anchor; closeDateMenu(); a.focus?.(); } });
 addEventListener('resize', () => { if (open) place(); });

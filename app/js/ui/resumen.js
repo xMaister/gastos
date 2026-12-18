@@ -5,6 +5,7 @@ import { $, esc, dot, reduceMotion } from './dom.js';
 import { groupTotals, inRange, monthlySeries, monthsDesc, ofMonth, weekRange } from '../lib/periods.js';
 import { formatEUR } from '../lib/money.js';
 import { monthName } from '../lib/dates.js';
+import { backupReminder } from '../lib/backup.js';
 
 const EMPTY = '<p class="empty">Cuando apuntes gastos, aquí verás en qué se te va el dinero.</p>';
 let ctx, store;
@@ -48,7 +49,9 @@ function draw() {
         + (ms.length > ctx.shown ? '<button type="button" class="more" data-more>Ver más</button>' : '')
       : EMPTY;
   }
-  $('res').innerHTML = `<div class="chw" id="chw">${chartHTML()}</div>` + html + options();
+  const rem = backupReminder({ lastBackupAt: store.state.settings.lastBackupAt, todayKey: today, hasData: expenses.length > 0 });
+  const remind = rem ? `<div class="card remind"><span>Guarda la copia de ${esc(monthName(rem, Number(rem.slice(0, 4))).toLowerCase())}</span><button type="button" class="save" data-op="backup-now">Guardar copia</button></div>` : '';
+  $('res').innerHTML = remind + `<div class="chw" id="chw">${chartHTML()}</div>` + html + options();
   if (pinned) pinH = $('chw').offsetHeight;
 }
 

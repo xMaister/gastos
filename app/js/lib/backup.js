@@ -1,8 +1,8 @@
 import { MAX_CENTS } from './money.js';
-import { longDate } from './dates.js';
+import { longDate, parseKey, addMonths, monthOf } from './dates.js';
 
 const pad = n => String(n).padStart(2, '0');
-const localStamp = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+export const localStamp = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 
 const NOT_A_BACKUP = 'El archivo no es una copia de Gastos.';
 const TOO_NEW = 'Esta copia es de una versión más nueva de Gastos.';
@@ -42,4 +42,14 @@ export function parseBackup(text) {
 export function restoreQuestion(currentCount, data) {
   const when = isDate(data.exportedAt?.slice(0, 10)) ? ' del ' + longDate(data.exportedAt.slice(0, 10)) : '';
   return `Esto sustituirá tus ${currentCount} gastos actuales por los ${data.expenses.length} de la copia${when}. ¿Restaurar?`;
+}
+
+/** Mes del que toca guardar copia ("AAAA-MM"), o null. Del día 1 al 7, si hay datos y la última copia tiene más de 25 días o no hay ninguna. */
+export function backupReminder({ lastBackupAt, todayKey, hasData }) {
+  if (!hasData || Number(todayKey.slice(8, 10)) > 7) return null;
+  if (lastBackupAt && isDate(lastBackupAt.slice(0, 10))) {
+    const days = Math.round((parseKey(todayKey) - parseKey(lastBackupAt.slice(0, 10))) / 86400000);
+    if (days <= 25) return null;
+  }
+  return addMonths(monthOf(todayKey), -1);
 }

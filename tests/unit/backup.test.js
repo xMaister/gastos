@@ -40,3 +40,14 @@ test('pregunta de restaurar', () => {
   const p = parseBackup(makeBackup(S, new Date(2026, 11, 1, 9)).text);
   assert.equal(restoreQuestion(214, p.data), 'Esto sustituirá tus 214 gastos actuales por los 1 de la copia del 1 de diciembre. ¿Restaurar?');
 });
+
+import { backupReminder } from '../../app/js/lib/backup.js';
+test('recordatorio de copia: días 1 a 7, copia de más de 25 días o ninguna, y solo con datos', () => {
+  assert.equal(backupReminder({ lastBackupAt: null, todayKey: '2027-01-03', hasData: true }), '2026-12');
+  assert.equal(backupReminder({ lastBackupAt: '2026-12-20T10:00:00', todayKey: '2027-01-03', hasData: true }), null);
+  assert.equal(backupReminder({ lastBackupAt: '2026-12-05T10:00:00', todayKey: '2027-01-03', hasData: true }), '2026-12');
+  assert.equal(backupReminder({ lastBackupAt: '2026-12-09T10:00:00', todayKey: '2027-01-03', hasData: true }), null);
+  assert.equal(backupReminder({ lastBackupAt: null, todayKey: '2027-01-08', hasData: true }), null);
+  assert.equal(backupReminder({ lastBackupAt: null, todayKey: '2027-01-07', hasData: true }), '2026-12');
+  assert.equal(backupReminder({ lastBackupAt: null, todayKey: '2027-01-03', hasData: false }), null);
+});
