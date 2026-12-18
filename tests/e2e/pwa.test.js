@@ -67,3 +67,51 @@ test('al volver a primer plano otro día se apuntan los fijos pendientes', async
   await p.waitForTimeout(100);
   assert.equal((await saved(p)).expenses.length, 1);
 });
+
+import { cp, mkdtemp, readFile as rf, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { stampServiceWorker } from '../../tools/stamp-sw.mjs';
+import { startServer as serve } from './server.js';
+
+test('al publicar una versión nueva, la app abierta se actualiza sola al volver a ella', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'gastos-upd-'));
+  await cp(fileURLToPath(new URL('../../app/', import.meta.url)), dir, { recursive: true });
+  await stampServiceWorker(dir);
+  const site = await serve(dir + '/');
+  const context = await browser.newContext({ viewport: { width: 412, height: 870 }, locale: 'es-ES' });
+  try {
+    const p = await context.newPage();
+    await p.goto(site.url); await ready(p);
+    await p.evaluate(() => navigator.serviceWorker.ready);
+    await p.reload(); await ready(p);
+    assert.ok(await p.evaluate(() => !!navigator.serviceWorker.controller));
+    // Se publica una versión nueva: otro estilo y otra versión de la caché.
+    await writeFile(join(dir, 'css/app.css'), (await rf(join(dir, 'css/app.css'), 'utf8')) + '\n#tabs{outline:3px solid rgb(1, 2, 3)}\n');
+    await stampServiceWorker(dir);
+    // El usuario vuelve a la app (sin cerrarla).
+    await p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+    await p.waitForFunction(() => getComputedStyle(document.getElementById('tabs')).outlineColor === 'rgb(1, 2, 3)', null, { timeout: 15000 });
+  } finally { await context.close(); await site.close(); await rm(dir, { recursive: true, force: true }); }
+});
+test('si estás a medias apuntando, la versión nueva espera a que salgas de la app', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'gastos-upd2-'));
+  await cp(fileURLToPath(new URL('../../app/', import.meta.url)), dir, { recursive: true });
+  await stampServiceWorker(dir);
+  const site = await serve(dir + '/');
+  const context = await browser.newContext({ viewport: { width: 412, height: 870 }, locale: 'es-ES' });
+  try {
+    const p = await context.newPage();
+    await p.goto(site.url); await ready(p);
+    await p.evaluate(() => navigator.serviceWorker.ready);
+    await p.reload(); await ready(p);
+    await p.locator('#desc').click(); await p.keyboard.type('Pan');
+    await writeFile(join(dir, 'css/app.css'), (await rf(join(dir, 'css/app.css'), 'utf8')) + '\n#tabs{outline:3px solid rgb(1, 2, 3)}\n');
+    await stampServiceWorker(dir);
+    await p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+    await p.evaluate(() => new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true })));
+    await p.waitForTimeout(500);
+    assert.equal(await p.locator('#desc').inputValue(), 'Pan'); // no se ha recargado encima de lo que escribías
+  } finally { await context.close(); await site.close(); await rm(dir, { recursive: true, force: true }); }
+});

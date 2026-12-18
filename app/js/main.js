@@ -68,5 +68,19 @@ async function start() {
 }
 
 await start();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// Versiones nuevas: al volver a la app se busca si hay una, y cuando llega la app se recarga sola,
+// salvo si estás a medias apuntando o editando: entonces espera a que salgas de ella.
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker, hadController = !!sw.controller;
+  sw.register('sw.js').then(reg => {
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => {});
+  sw.addEventListener('controllerchange', () => {
+    if (!hadController) return; // primera instalación: nada que recargar
+    const $ = id => document.getElementById(id);
+    const idle = !$('desc')?.value && !$('price')?.value && $('sheet')?.hidden !== false;
+    if (idle) location.reload();
+    else document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') location.reload(); });
+  });
+}
 document.documentElement.dataset.ready = '1';
