@@ -3,10 +3,15 @@ const DURATION = 4000;
 let timer = 0, undoFn = null;
 const el = id => document.getElementById(id);
 
-function hide() { clearTimeout(timer); el('toast').classList.remove('show'); undoFn = null; }
+function hide() {
+  clearTimeout(timer); el('toast').classList.remove('show'); undoFn = null;
+  if (document.activeElement === el('undo')) el('undo').blur(); // el foco no se queda en un aviso oculto
+}
 
-export function showToast(text, { onUndo } = {}) {
-  el('tm').textContent = text;
+export function showToast(text, { onUndo, color } = {}) {
+  const tm = el('tm');
+  tm.textContent = text;
+  if (color) { const i = document.createElement('i'); i.style.setProperty('--d', color); tm.prepend(i); }
   el('undo').hidden = !onUndo;
   undoFn = onUndo || null;
   el('toast').classList.add('show');

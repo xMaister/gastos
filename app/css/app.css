@@ -78,7 +78,7 @@ svg{display:block}
 .hint b{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;font-weight:400;background:var(--bg);border-radius:8px;padding:3px 10px}
 
 /* menú de la fecha */
-.menu{position:absolute;right:12px;top:50px;z-index:5;width:190px;background:var(--w);border-radius:14px;padding:6px;box-shadow:var(--shadow-menu);transform-origin:90% 0}
+.menu{position:absolute;z-index:9;width:190px;background:var(--w);border-radius:14px;padding:6px;box-shadow:var(--shadow-menu);transform-origin:90% 0}
 .menu button,.menu label{position:relative;display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:9px;background:none;font-size:15px;text-align:left;cursor:pointer}
 .menu .on{background:var(--bg)}
 .menu svg{width:16px;height:16px;color:var(--m);flex:none}
@@ -220,6 +220,7 @@ svg{display:block}
 .toast{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:6px 6px 6px 16px;border-radius:14px;background:var(--toast);color:var(--toast-k);font-size:15px;transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s;z-index:8}
 .toast.show{transform:none;opacity:1;pointer-events:auto}
 .toast .tm{overflow:hidden;text-overflow:ellipsis;white-space:pre}
+.toast .tm i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--d);margin-right:9px;vertical-align:1px}
 .toast button{border:0;background:none;color:var(--y);font-weight:400;min-height:44px;padding:0 10px;flex:none}
 
 @keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}

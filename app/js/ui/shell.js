@@ -2,9 +2,7 @@ import { monthOf } from '../lib/dates.js';
 import { inRange, ofMonth, sum, weekRange } from '../lib/periods.js';
 import { formatEUR } from '../lib/money.js';
 import { showToast } from './toast.js';
-
-export const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EASE_OUT = 'cubic-bezier(.2,.8,.2,1)';
+import { reduceMotion, EASE_OUT } from './dom.js';
 
 /**
  * Banda de arriba (secciones, Semana/Mes y total) y paso entre secciones deslizando o tocando.
