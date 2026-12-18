@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Gastos</title>
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+ <header class="top">
+  <nav class="seg" id="tabs" aria-label="Secciones">
+   <button type="button" class="on" data-i="0" aria-current="page">Apuntar</button>
+   <button type="button" data-i="1">Gastos</button>
+   <button type="button" data-i="2">Resumen</button>
+  </nav>
+  <div class="per">
+   <div class="seg" id="per" role="group" aria-label="Periodo">
+    <button type="button" class="on" data-p="semana" aria-pressed="true">Semana</button>
+    <button type="button" data-p="mes" aria-pressed="false">Mes</button>
+   </div>
+   <b id="tot" aria-live="polite">0,00 €</b>
+  </div>
+ </header>
+
+ <main class="pager" id="pager">
+  <section class="view" id="v-apuntar" aria-label="Apuntar">
+   <form class="stage" id="form" autocomplete="off">
+    <div class="tag" id="tag">
+     <div class="menu" id="menu" role="menu" hidden></div>
+     <div class="f">
+      <button type="button" class="day" id="day" aria-haspopup="menu" aria-expanded="false">Hoy</button>
+      <input id="desc" type="text" placeholder="Qué es" aria-label="Qué es" enterkeyhint="next" maxlength="60">
+      <button type="button" class="hint" id="h-desc" hidden></button>
+     </div>
+     <div class="f pr">
+      <div class="w"><input id="price" type="text" inputmode="decimal" placeholder="0,00" aria-label="Precio" enterkeyhint="done" maxlength="9"><span>€</span></div>
+      <button type="button" class="hint" id="h-price" hidden></button>
+     </div>
+    </div>
+    <div class="groups" id="groups"></div>
+   </form>
+  </section>
+  <section class="view" id="v-gastos" aria-label="Gastos"><div class="list" id="list"></div></section>
+  <section class="view" id="v-resumen" aria-label="Resumen"><div class="res" id="res"></div></section>
+ </main>
+
+ <div class="dim" id="dim" hidden></div>
+ <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Gasto" hidden></div>
+ <div class="toast" id="toast" role="status"><span class="tm" id="tm"></span><button type="button" id="undo">Deshacer</button></div>
+</div>
+</body>
+</html>
