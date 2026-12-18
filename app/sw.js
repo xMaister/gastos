@@ -1,5 +1,5 @@
 // Guarda la app para usarla sin conexión: primero la caché, después la red.
-// Al publicar cambios, sube la versión de CACHE; las cachés viejas se borran al activarse.
+// El despliegue sella CACHE con un resumen de los archivos (tools/stamp-sw.mjs); las cachés viejas se borran al activarse.
 const CACHE = 'gastos-v1';
 const FILES = [
   './',
@@ -40,7 +40,8 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' pide cada archivo a la red, no a la caché HTTP del navegador.
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

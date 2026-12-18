@@ -6,7 +6,8 @@ import { suggestDesc, lastPrice } from '../lib/suggest.js';
 import { parseAmount, formatEUR, amountToInput } from '../lib/money.js';
 import { cleanText } from '../lib/text.js';
 import { addDays, shortDate } from '../lib/dates.js';
-import { requestPersist } from '../data/db.js';
+import { requestPersist, isPersisted } from '../data/db.js';
+import { hideToast } from './toast.js';
 
 const FIVE_MIN = 5 * 60 * 1000;
 let ctx, store;
@@ -138,11 +139,11 @@ async function save() {
   const cents = parseAmount(price().value);
   if (!cents) { price().focus(); nudge($('tag')); return; }
   busy = true;
+  hideToast(); // el Deshacer del aviso anterior ya no vale
   document.activeElement?.blur?.(); // el teclado se cierra para ver el tick y no vuelve a abrirse
   closeDateMenu();
   const g = G(sel), today = ctx.today(), text = cleanText(desc().value);
   const before = { desc: desc().value, price: price().value, sel, when: { ...when }, whenDay };
-  const first = store.state.expenses.length === 0;
   let msg = `${text || g.name}  ${formatEUR(cents)}`;
   if (when.t === 'mes') {
     const { expense } = store.addFixed({ desc: text, amountCents: cents, groupId: g.id, day: when.day });
@@ -150,10 +151,12 @@ async function save() {
   } else {
     store.addExpense({ desc: text, amountCents: cents, groupId: g.id, date: dateFor(when, today) });
   }
-  if (first) requestPersist().catch(() => {});
+  const token = store.undoToken();
+  // Se pide almacenamiento permanente al guardar mientras no esté concedido (Chrome lo concede mejor con la app instalada).
+  isPersisted().then(ok => ok || requestPersist()).catch(() => {});
   const fx = !reduceMotion();
   if (fx) { try { await saveEffect(); } catch { /* sigue sin efecto */ } } else vibrate();
-  ctx.toast(msg, { color: groupColor(g), onUndo: () => undoSave(before) });
+  ctx.toast(msg, { color: groupColor(g), onUndo: () => undoSave(before, token) });
   if (when.t === 'mes') when = { t: 'hoy' }; // un fijo no se arrastra al siguiente gasto
   sel = null; desc().value = ''; price().value = '';
   $('groups').style.minHeight = '';
@@ -166,8 +169,8 @@ async function save() {
   busy = false;
 }
 
-function undoSave(before) {
-  if (!store.undo()) return;
+function undoSave(before, token) {
+  if (!store.undo(token)) return;
   desc().value = before.desc; price().value = before.price;
   sel = before.sel; when = before.when; whenDay = before.whenDay; adding = false;
   $('groups').style.minHeight = '';

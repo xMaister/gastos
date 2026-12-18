@@ -10,7 +10,8 @@ import { createFixed, materialize } from '../lib/recurring.js';
 export function createStore({ storage, now = () => new Date(), idGen = () => crypto.randomUUID() }) {
   const state = { expenses: [], groups: [], rules: [], settings: {} };
   const subs = new Set();
-  let last = null; // { kind, expenses, rules }
+  let last = null; // { kind, token, expenses, rules }
+  let tokens = 0;
 
   const iso = () => { const d = now(); return dateKey(d) + 'T' + d.toTimeString().slice(0, 8); };
   const today = () => dateKey(now());
@@ -23,7 +24,7 @@ export function createStore({ storage, now = () => new Date(), idGen = () => cry
     p.catch(error => emit({ error }));
   };
   const commit = () => { persist(); emit({}); };
-  const remember = kind => { last = { kind, expenses: state.expenses, rules: state.rules }; };
+  const remember = kind => { last = { kind, token: ++tokens, expenses: state.expenses, rules: state.rules }; };
 
   function runRecurring() {
     const { created, rules } = materialize(state.rules, today(), idGen, iso());
@@ -37,6 +38,13 @@ export function createStore({ storage, now = () => new Date(), idGen = () => cry
 
   const store = {
     state,
+    /** Vuelve a leer lo guardado (otra ventana de la app pudo cambiarlo). No escribe nada. */
+    async reload() {
+      const d = await storage.loadAll();
+      Object.assign(state, { expenses: d.expenses || [], groups: d.groups || [], rules: d.rules || [], settings: d.settings || {} });
+      last = null;
+      emit({});
+    },
     async load() {
       const d = await storage.loadAll();
       Object.assign(state, { expenses: d.expenses || [], groups: d.groups || [], rules: d.rules || [], settings: d.settings || {} });
@@ -113,8 +121,10 @@ export function createStore({ storage, now = () => new Date(), idGen = () => cry
       commit();
     },
     runRecurring,
-    undo() {
-      if (!last) return null;
+    /** Señal de la última acción que se puede deshacer; el aviso la guarda para deshacer solo esa. */
+    undoToken: () => last?.token ?? null,
+    undo(token) {
+      if (!last || (token !== undefined && token !== last.token)) return null;
       const { kind, expenses, rules } = last;
       last = null;
       Object.assign(state, { expenses, rules });

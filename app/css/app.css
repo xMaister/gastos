@@ -53,6 +53,9 @@ svg{display:block}
 .seg button::before,.day::before,.newg .no::before,.mh button::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 .newg .no::before{left:50%;width:44px;transform:translate(-50%,-50%)}
 
+/* aviso de error de guardado: rojo fijo en los dos temas */
+.alert{flex:none;padding:10px 16px;background:#c62828;color:#fff;font-size:14px;line-height:1.4}
+
 /* secciones que se deslizan */
 .pager{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .pager::-webkit-scrollbar{display:none}

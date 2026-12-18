@@ -49,7 +49,8 @@ function saveRule(id) {
   if (!cents) { $('e-price').focus(); nudge($('etag')); return; }
   const desc = cleanText($('e-desc').value), groupId = pickedGroup() || r.groupId;
   store.updateRule(id, { desc, amountCents: cents, groupId, day: ruleDay });
-  ctx.toast(`Cambiado: ${desc || G(groupId)?.name || ''}  ${formatEUR(cents)}`, { onUndo: undoAndRefresh });
+  const t = store.undoToken();
+  ctx.toast(`Cambiado: ${desc || G(groupId)?.name || ''}  ${formatEUR(cents)}`, { onUndo: () => undoAndRefresh(t) });
   openFijos();
 }
 
@@ -57,12 +58,13 @@ async function stopRule(id) {
   const r = store.state.rules.find(x => x.id === id);
   if (!r) return;
   store.stopRule(id);
+  const t = store.undoToken();
   await closeSheet();
-  ctx.toast(`${r.desc || G(r.groupId)?.name || ''} ya no se repite`, { onUndo: undoAndRefresh });
+  ctx.toast(`${r.desc || G(r.groupId)?.name || ''} ya no se repite`, { onUndo: () => undoAndRefresh(t) });
 }
 
-function undoAndRefresh() {
-  store.undo();
+function undoAndRefresh(token) {
+  if (!store.undo(token)) return;
   if (isSheetOpen() && sheetKind() === 'fijos') openFijos();
 }
 

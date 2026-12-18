@@ -31,7 +31,8 @@ export function openEditSheet(c, id) {
     + '<div class="eacts"><button type="button" class="del" data-act="del">Borrar</button><button type="button" class="save" data-act="upd">Guardar cambios</button></div></div>', { label: 'Gasto' });
 }
 
-const undo = () => ctx.store.undo();
+// Cada aviso deshace solo su propia acción.
+const undoer = () => { const t = ctx.store.undoToken(); return () => ctx.store.undo(t); };
 
 async function act(a) {
   const store = ctx.store, e = store.state.expenses.find(x => x.id === openId);
@@ -43,17 +44,20 @@ async function act(a) {
     const date = /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= today ? d : e.date;
     const groupId = pickedGroup() || e.groupId;
     store.updateExpense(e.id, { desc, amountCents: cents, groupId, date });
+    const onUndo = undoer();
     await closeSheet();
-    ctx.toast(`Cambiado: ${desc || groupOf(groupId)?.name || ''}  ${formatEUR(cents)}`, { onUndo: undo });
+    ctx.toast(`Cambiado: ${desc || groupOf(groupId)?.name || ''}  ${formatEUR(cents)}`, { onUndo });
   } else if (a === 'stop') {
     const rule = activeRule(e); if (!rule) return;
     store.stopRule(rule.id);
+    const onUndo = undoer();
     await closeSheet();
-    ctx.toast(`${rule.desc || groupOf(rule.groupId)?.name || ''} ya no se repite`, { onUndo: undo });
+    ctx.toast(`${rule.desc || groupOf(rule.groupId)?.name || ''} ya no se repite`, { onUndo });
   } else if (a === 'del') {
     store.deleteExpense(e.id);
+    const onUndo = undoer();
     await closeSheet();
-    ctx.toast(`Borrado: ${e.desc || groupOf(e.groupId)?.name || ''}`, { onUndo: undo });
+    ctx.toast(`Borrado: ${e.desc || groupOf(e.groupId)?.name || ''}`, { onUndo });
   }
 }
 

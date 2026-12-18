@@ -36,8 +36,15 @@ export async function saveAll({ expenses = [], groups = [], rules = [], settings
   const db = await open();
   const tx = db.transaction(STORES, 'readwrite');
   const rows = { expenses, groups, rules, settings: Object.entries(settings).map(([key, value]) => ({ key, value })) };
-  for (const s of STORES) { const os = tx.objectStore(s); os.clear(); for (const r of rows[s]) os.put(r); }
-  return done(tx);
+  const finished = done(tx);
+  try {
+    for (const s of STORES) { const os = tx.objectStore(s); os.clear(); for (const r of rows[s]) os.put(r); }
+  } catch (e) {
+    tx.abort(); // si una fila falla, no se queda nada a medias: ni siquiera el vaciado
+    finished.catch(() => {});
+    throw e;
+  }
+  return finished;
 }
 
 export const requestPersist = async () => !!(await navigator.storage?.persist?.());

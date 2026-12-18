@@ -82,3 +82,23 @@ test('restaurar sustituye todo y no deja deshacer', async () => {
   s.replaceAll({groups:[{id:'g', name:'Casa', colorIndex:0, hidden:false, createdAt:'x'}], expenses:[], rules:[]});
   assert.deepEqual([s.state.groups.length, s.state.expenses.length], [1, 0]); assert.equal(s.undo(), null);
 });
+
+test('Deshacer va atado a su acción: un aviso viejo no deshace la siguiente', async () => {
+  const s = await loaded();
+  const e = s.addExpense({desc:'Café', amountCents:180, groupId:s.state.groups[1].id, date:'2026-12-18'});
+  s.deleteExpense(e.id); const tDelete = s.undoToken();
+  s.addExpense({desc:'Pan', amountCents:120, groupId:s.state.groups[0].id, date:'2026-12-18'}); const tAdd = s.undoToken();
+  assert.notEqual(tDelete, tAdd);
+  assert.equal(s.undo(tDelete), null);
+  assert.deepEqual(s.state.expenses.map(x => x.desc), ['Pan']);
+  assert.deepEqual(s.undo(tAdd), {kind:'add'}); assert.equal(s.state.expenses.length, 0);
+  assert.equal(s.undoToken(), null);
+});
+test('reload trae lo que otra ventana guardó y olvida el deshacer', async () => {
+  const st = mem(); const a = await loaded(st); const b = await loaded(st);
+  b.addExpense({desc:'Pan', amountCents:700, groupId:b.state.groups[0].id, date:'2026-12-18'});
+  await a.reload();
+  assert.equal(a.state.expenses.length, 1); assert.equal(a.undoToken(), null);
+  a.addExpense({desc:'Café', amountCents:900, groupId:a.state.groups[0].id, date:'2026-12-18'});
+  assert.deepEqual(st.saved.at(-1).expenses.map(x => x.amountCents), [700, 900]);
+});
