@@ -18,10 +18,10 @@ test('manifiesto válido: Gastos, standalone, vertical, iconos 192 y 512', async
     return { j, sizes, theme: document.querySelector('meta[name=theme-color]').content };
   });
   assert.deepEqual([m.j.name, m.j.short_name, m.j.display, m.j.orientation, m.j.lang, m.j.start_url, m.j.theme_color, m.j.background_color],
-    ['Gastos', 'Gastos', 'standalone', 'portrait', 'es', './', '#f1f2f4', '#f1f2f4']);
+    ['Gastos', 'Gastos', 'standalone', 'portrait', 'es', './', '#ffffff', '#f1f2f4']);
   assert.deepEqual(m.j.icons.map(i => [i.sizes, i.purpose || 'any']), [['192x192', 'any'], ['512x512', 'any'], ['512x512', 'maskable']]);
   assert.deepEqual(m.sizes, ['192x192', '512x512', '512x512']);
-  assert.equal(m.theme, '#f1f2f4');
+  assert.equal(m.theme, '#ffffff'); // la barra de estado, del blanco de la banda de arriba
 });
 test('sin conexión desde la segunda visita, con la letra', async () => {
   const p = await openApp(browser, { state: demoState({ today: '2026-12-18' }) });

@@ -4,13 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Gastos</title>
-<meta name="theme-color" content="#f1f2f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
+<script>
+// Si algo falla antes de que la app esté lista (un archivo que no llega o un error), se dice en vez de quedarse a medias.
+(function () {
+  function fail(e) {
+    if (document.documentElement.dataset.ready) return;
+    var t = e && e.target;
+    if (t && t !== window && !(t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel === 'modulepreload'))) return;
+    var a = document.getElementById('alert');
+    if (a) { a.textContent = 'No se ha podido abrir la app. Ciérrala y vuelve a abrirla.'; a.hidden = false; }
+  }
+  addEventListener('error', fail, true);
+  addEventListener('unhandledrejection', fail);
+})();
+</script>
 <script type="module" src="js/main.js"></script>
 </head>
 <body>

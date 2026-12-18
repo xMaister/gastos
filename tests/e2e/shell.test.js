@@ -51,6 +51,29 @@ test('Mes muestra el total del mes en curso; los datos sobreviven a recargar', a
   await p.locator('#per [data-p="mes"]').click();
   assert.equal(await p.locator('#tot').innerText(), want);
 });
+test('aire arriba: las secciones no quedan pegadas a la barra de estado', async () => {
+  const p = await openApp(browser);
+  assert.ok(await p.evaluate(() => document.getElementById('tabs').getBoundingClientRect().top) >= 28);
+});
+test('si un archivo de la app no carga, se avisa en vez de quedarse a medias', async () => {
+  const context = await browser.newContext({ viewport: { width: 412, height: 870 }, locale: 'es-ES' });
+  await context.route('**/js/ui/chart.js', r => r.abort());
+  const p = await context.newPage(); await p.goto(server.url); await p.waitForTimeout(1500);
+  assert.ok(await p.locator('#alert').isVisible());
+  assert.match(await p.locator('#alert').innerText(), /^No se ha podido abrir la app\. Ciérrala y vuelve a abrirla\./);
+  await context.close();
+});
+test('mientras carga no se ve una etiqueta a medias: aparece entera cuando está lista', async () => {
+  const context = await browser.newContext({ viewport: { width: 412, height: 870 }, locale: 'es-ES' });
+  await context.route('**/js/main.js', async r => { await new Promise(x => setTimeout(x, 1500)); await r.continue(); });
+  const p = await context.newPage(); await p.goto(server.url, { waitUntil: 'commit' }); await p.waitForSelector('.stage', { state: 'attached' }); await p.waitForTimeout(400);
+  assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.stage')).visibility), 'hidden');
+  assert.ok(await p.locator('#tabs').isVisible());
+  await ready(p); await p.waitForTimeout(400);
+  assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector('.stage')).visibility), 'visible');
+  assert.equal(await p.locator('.g[data-g]').count(), 8);
+  await context.close();
+});
 test('el aviso dura 4 s y Deshacer llama a su acción', async () => {
   const p = await openApp(browser);
   await p.evaluate(() => import('/js/ui/toast.js').then(m => m.showToast('Café  1,80 €', { onUndo: () => { window.__undone = true; } })));
