@@ -61,7 +61,7 @@ gastos/
 
 ---
 
-### Tarea 1: Proyecto, importes, textos y fechas
+### Task 1: Proyecto, importes, textos y fechas
 
 **Archivos:**
 - Crear: `package.json`, `.gitignore`, `app/js/lib/money.js`, `app/js/lib/text.js`, `app/js/lib/dates.js`
@@ -136,7 +136,7 @@ test('nombres en español', () => {
 
 ---
 
-### Tarea 2: Grupos, sugerencias y periodos
+### Task 2: Grupos, sugerencias y periodos
 
 **Archivos:**
 - Crear: `app/js/lib/groups.js`, `app/js/lib/suggest.js`, `app/js/lib/periods.js`
@@ -200,7 +200,7 @@ Las ayudas `G`, `E`, `n`, `D`, `X` y `seqIds` (`'id1'`, `'id2'`…) van al princ
 
 ---
 
-### Tarea 3: Gastos fijos
+### Task 3: Gastos fijos
 
 **Archivos:**
 - Crear: `app/js/lib/recurring.js`
@@ -246,7 +246,7 @@ test('el día del mes en curso solo cuando llega; cambio de año; inactivos no',
 
 ---
 
-### Tarea 4: Exportar a Excel y copia de seguridad
+### Task 4: Exportar a Excel y copia de seguridad
 
 **Archivos:**
 - Crear: `app/js/lib/csv.js`, `app/js/lib/backup.js`
@@ -307,7 +307,7 @@ test('pregunta de restaurar', () => {
 
 ---
 
-### Tarea 5: Almacenamiento y estado
+### Task 5: Almacenamiento y estado
 
 **Archivos:**
 - Crear: `app/js/data/db.js`, `app/js/data/store.js`
@@ -372,7 +372,7 @@ test('cargar dos veces el mismo día no duplica fijos', async () => {
 
 ---
 
-### Tarea 6: Esqueleto de la app, estilo y banco de pruebas en navegador
+### Task 6: Esqueleto de la app, estilo y banco de pruebas en navegador
 
 **Archivos:**
 - Crear: `app/index.html`, `app/css/app.css`, `app/fonts/Geist-Variable.woff2`, `app/fonts/OFL.txt`, `app/js/main.js`, `app/js/ui/icons.js`, `app/js/ui/toast.js`, `app/js/ui/shell.js`
@@ -426,7 +426,7 @@ test('Mes muestra el total del mes en curso; los datos sobreviven a recargar', a
 
 ---
 
-### Tarea 7: Apuntar
+### Task 7: Apuntar
 
 **Archivos:**
 - Crear: `app/js/ui/apuntar.js`, `app/js/ui/datemenu.js`
@@ -478,7 +478,7 @@ test('360×560: Apuntar cabe sin desplazamiento con el teclado cerrado', async (
 
 ---
 
-### Tarea 8: Gastos y hoja de editar
+### Task 8: Gastos y hoja de editar
 
 **Archivos:**
 - Crear: `app/js/ui/gastos.js`, `app/js/ui/sheet.js`, `app/js/ui/editsheet.js`
@@ -519,7 +519,7 @@ test('descripción de 60 caracteres: la fila acaba en puntos suspensivos y el im
 
 ---
 
-### Tarea 9: Resumen y gráfico de meses
+### Task 9: Resumen y gráfico de meses
 
 **Archivos:**
 - Crear: `app/js/ui/resumen.js`, `app/js/ui/chart.js`
@@ -555,7 +555,7 @@ test('sin datos: gráfico con meses a cero sin errores y el texto vacío', async
 
 ---
 
-### Tarea 10: Fijos, Grupos, Copia, Exportar e Instalar
+### Task 10: Fijos, Grupos, Copia, Exportar e Instalar
 
 **Archivos:**
 - Crear: `app/js/ui/ajustes.js`, `app/js/ui/install.js`
@@ -594,7 +594,7 @@ test('recordatorio de copia entre el día 1 y el 7 si la última tiene más de 2
 
 ---
 
-### Tarea 11: App instalable y sin conexión; fijos al abrir y a medianoche
+### Task 11: App instalable y sin conexión; fijos al abrir y a medianoche
 
 **Archivos:**
 - Crear: `app/manifest.webmanifest`, `app/sw.js`, `app/icons/icon-192.png`, `app/icons/icon-512.png`, `app/icons/icon-maskable-512.png`
@@ -629,7 +629,7 @@ test('a medianoche con la app abierta se apunta el fijo del día', async () => {
 
 ---
 
-### Tarea 12: Publicar en GitHub Pages
+### Task 12: Publicar en GitHub Pages
 
 **Archivos:**
 - Crear: `.github/workflows/pages.yml`
@@ -641,7 +641,7 @@ test('a medianoche con la app abierta se apunta el fijo del día', async () => {
 
 ---
 
-### Tarea 13: Revisión final (Impeccable) y DESIGN.md
+### Task 13: Revisión final (Impeccable) y DESIGN.md
 
 **Archivos:**
 - Crear: `DESIGN.md`, y capturas en `.impeccable/review/`, que no se publican.
