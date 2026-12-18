@@ -33,7 +33,7 @@ export function chartSVG(series, { selected = series.length - 1, width = 328, cu
     m += `<path class="bar2${cls}" d="${pill(c - bw / 2, base, bw, h)}"/>`;
     m += `<text class="cv2${cls}" x="${c.toFixed(1)}" y="${(base - h - 7).toFixed(1)}" text-anchor="middle" style="font-size:${many ? 10 : 12}px">${esc(many ? formatCompact(x.cents) : formatEURShort(x.cents))}</text>`;
     m += `<text class="cx${i === selected ? ' on' : ''}" x="${c.toFixed(1)}" y="${H - 6}" text-anchor="middle"${many ? ' style="font-size:10px"' : ''}>${esc(monthShort(x.ym))}</text>`;
-    m += `<rect class="hit" data-ci="${i}" x="${(c - slot / 2).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}"><title>${esc(monthName(x.ym, currentYear))}</title></rect>`;
+    m += `<rect class="hit" data-ci="${i}" x="${(c - slot / 2).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H}" tabindex="0" role="button" aria-label="${esc(monthName(x.ym, currentYear) + ', ' + formatEUR(x.cents))}"></rect>`;
   });
   m += `<line class="bl" x1="${x0}" x2="${x1}" y1="${base}" y2="${base}"/><line class="ya" x1="${x0}" x2="${x0}" y1="${top - 6}" y2="${base}"/>`;
   const aria = 'Gasto por mes: ' + series.map(x => monthName(x.ym, currentYear) + ' ' + formatEUR(x.cents)).join(', ');

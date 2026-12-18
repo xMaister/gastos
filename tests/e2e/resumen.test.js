@@ -63,6 +63,13 @@ test('tocar una columna: el gráfico se queda fijo y el resumen sube a ese mes; 
   await p.evaluate(() => { document.getElementById('v-resumen').scrollTop += 400; }); await p.waitForTimeout(200);
   assert.equal(await p.locator('#res.pinned').count(), 0);
 });
+test('las columnas también se eligen con el teclado', async () => {
+  const p = await openApp(browser, { state: demoState({ today: '2026-12-18' }) }); await toResumen(p);
+  assert.equal(await p.locator('.cs .hit[data-ci="2"]').getAttribute('aria-label'), 'Septiembre, ' + (await series(p, 6)).s[2].eur);
+  await p.locator('.cs .hit[data-ci="2"]').focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(1100);
+  assert.equal(await p.locator('#per .on').innerText(), 'Mes');
+  assert.equal(await p.locator('.cs .bar2').nth(2).getAttribute('class'), 'bar2 sel');
+});
 test('filas por grupo con porcentaje; tocar una lleva a Gastos filtrado', async () => {
   const p = await openApp(browser, { state: demoState({ today: '2026-12-18' }) }); await toResumen(p);
   const rows = await p.evaluate(() => [...document.querySelectorAll('#res .rr')].map(r => [r.querySelector('.n > span').textContent, r.querySelector('.p').textContent, r.lastElementChild.previousElementSibling.textContent]));

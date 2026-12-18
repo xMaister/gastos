@@ -117,6 +117,10 @@ export function mountResumen(c) {
     setPin(-dlt, pinH - dlt);
   }, { passive: true });
 
+  $('res').addEventListener('keydown', e => {
+    const col = e.target.closest('.hit[data-ci]');
+    if (col && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goMonth(+col.dataset.ci); }
+  });
   $('res').addEventListener('click', e => {
     const r = e.target.closest('[data-r]');
     if (r) { range = +r.dataset.r; chSel = null; draw(); return; }

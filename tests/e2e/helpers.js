@@ -8,8 +8,8 @@ let base = '';
 export const setBase = url => { base = url; };
 
 /** Abre la app con el reloj fijo (o instalado, con `install`); si hay `state`, lo guarda en IndexedDB y recarga. */
-export async function openApp(browser, { viewport = { width: 412, height: 870 }, now = '2026-12-18T10:00:00', state = null, hash = '', install = false } = {}) {
-  const context = await browser.newContext({ viewport, hasTouch: true, locale: 'es-ES' });
+export async function openApp(browser, { viewport = { width: 412, height: 870 }, now = '2026-12-18T10:00:00', state = null, hash = '', install = false, context: extra = {} } = {}) {
+  const context = await browser.newContext({ viewport, hasTouch: true, locale: 'es-ES', ...extra });
   const page = await context.newPage();
   page.on('pageerror', e => { page.errors = [...(page.errors || []), e]; });
   // install: relojes falsos que se adelantan a mano (medianoche); si no, solo la hora fija.

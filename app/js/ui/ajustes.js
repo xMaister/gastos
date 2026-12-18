@@ -24,7 +24,7 @@ export function openFijos() {
   showSheet(`<div data-sheet="fijos"><div class="grab"></div><div class="sh"><b>Fijos</b><span>${esc(formatEUR(total))} al mes</span></div>`
     + (act.length ? act.map(r => { const g = G(r.groupId);
       return `<button type="button" class="fr" data-rule="${esc(r.id)}" style="${dot(g)}"><span><span class="m">${esc(r.desc || g?.name || '')}</span><small><i></i>${esc(g?.name ?? '')}, día ${r.day}</small></span><span>${esc(formatEUR(r.amountCents))}</span></button>`; }).join('')
-      : '<p class="empty">No tienes fijos. Para crear uno, al apuntar toca «Hoy» y elige «Cada mes».</p>') + '</div>', { label: 'Fijos' });
+      : '<p class="empty">No tienes fijos.</p>') + '</div>', { label: 'Fijos' });
 }
 
 function openRule(id) {

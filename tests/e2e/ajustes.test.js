@@ -42,9 +42,9 @@ test('Fijos: lista con total al mes; cambiar importe y día; Dejar de repetir', 
   assert.equal((await saved(p)).rules.find(r => r.id === 'r1').active, false);
   await option(p, 'fijos'); assert.equal((await rows(p)).length, 2);
 });
-test('Fijos vacío: texto que explica cómo crear uno', async () => {
+test('Fijos vacío: un texto corto, sin instrucciones', async () => {
   const p = await openApp(browser); await option(p, 'fijos');
-  assert.equal(await p.locator('#sheet .empty').innerText(), 'No tienes fijos. Para crear uno, al apuntar toca «Hoy» y elige «Cada mes».');
+  assert.equal(await p.locator('#sheet .empty').innerText(), 'No tienes fijos.');
 });
 test('Grupos: renombrar, cambiar color, ocultar (no sale en Apuntar; sus gastos siguen)', async () => {
   const p = await openApp(browser, { state: demoState({ today: '2026-12-18' }) }); await option(p, 'grupos');
