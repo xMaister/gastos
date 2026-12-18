@@ -4,7 +4,7 @@
 
 :root{
  /* alturas de Apuntar: aire sobre las secciones y cuánto sube la etiqueta respecto al centro */
- --aire-arriba:36px;--subir:40px;
+ --aire-arriba:51px;--subir:132px;
  --bg:#f1f2f4;--w:#ffffff;--k:#0a0a0a;--m:#6b6b6b;--line:#e6e8eb;
  --ph:#8a8a8a;--ph0:#949494;--ok:#1f9d55;--y:#ffd60a;--del:#c62828;
  --on-k:#ffffff;            /* texto sobre tinta (Guardar, casillas elegidas) */
@@ -70,8 +70,9 @@ html:not([data-ready]) .stage{visibility:hidden}
 html[data-ready] .stage{animation:entra .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes entra{from{opacity:0}to{opacity:1}}
 .stage{flex:1;display:flex;flex-direction:column;justify-content:safe center;gap:26px;padding:16px 16px clamp(16px,calc(100dvh - 600px),calc(16px + var(--subir)))}
-/* pantallas bajas: un poco menos de hueco para que Apuntar quepa sin desplazar */
-@media (max-height:640px){.stage{gap:18px;padding-top:8px}}
+/* pantallas bajas (decidido al abrir, no al salir el teclado): menos aire para que Apuntar quepa sin desplazar */
+html.bajo{--aire-arriba:36px}
+.bajo .stage{gap:18px;padding-top:8px}
 .tag{position:relative;background:var(--w);border-radius:20px;padding:4px 18px;box-shadow:var(--shadow-tag)}
 .f{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:6px 0 5px}
 .f.pr{padding:12px 0 10px}

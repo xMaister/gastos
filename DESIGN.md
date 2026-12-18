@@ -183,9 +183,9 @@ Niebla #101113, pieza #1b1c1f, tinta #f2f2f2, gris #9a9a9a, línea #2a2b2f, gris
 
 Columna de móvil: referencia 412 × 870 px CSS, mínimo 360 × 560 (ahí Apuntar cabe sin desplazar con el teclado cerrado). En pantallas de 640 px o más, la app es una columna centrada de 480 px con un filete de 1 px.
 
-- **Banda de arriba** fija: secciones (Apuntar, Gastos, Resumen) y, debajo, Semana/Mes a la izquierda y el total a la derecha (padding 10px 16px 16px).
+- **Banda de arriba** fija: secciones (Apuntar, Gastos, Resumen) y, debajo, Semana/Mes a la izquierda y el total a la derecha. Aire arriba de 51 px (`--aire-arriba`; 36 px en pantallas de menos de 640 px de alto, decidido al abrir), 16 px a los lados y abajo. La barra de estado del móvil va en el mismo blanco.
 - **Secciones** en un carrusel horizontal con `scroll-snap`; se pasa deslizando o tocando.
-- **Apuntar** centra en vertical la etiqueta y los grupos (padding 16 px, separación 26 px).
+- **Apuntar** centra la etiqueta y los grupos en vertical, subidos 132 px sobre el centro (`--subir`, que es relleno inferior extra), con 26 px de separación. Los dos valores los eligió el usuario con el ajustador `diseno/alturas/`.
 - **Gastos y Resumen**: márgenes de 16 px; 22 px de aire sobre cada día; filas de 13px 16px; línea del mes fija arriba (sticky) a sangre.
 - Zonas de toque de 44 px o más, salvo los grupos (38 px, separados 8 px) y la cuadrícula de días (36 px). Los botones pequeños se amplían con un `::before` transparente.
 

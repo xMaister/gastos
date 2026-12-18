@@ -19,7 +19,7 @@ body{background:var(--page);color:var(--ink);font:400 16px/1.5 Geist,system-ui,s
 #phone{--w:#fff;--k:#0a0a0a;--pm:#6b6b6b;--pl:#e6e8eb;--bg:#f1f2f4;--ph:#8a8a8a;--ph0:#949494;color:#0a0a0a}
 .sb{height:26px;background:#fff;display:flex;align-items:center;padding:0 22px;font-size:13px;color:#0a0a0a}
 .app{height:831px;display:flex;flex-direction:column}
-.top{flex:none;background:var(--w);border-bottom:1px solid var(--pl);padding:var(--aire,36px) 16px 16px}
+.top{flex:none;background:var(--w);border-bottom:1px solid var(--pl);padding:var(--aire,51px) 16px 16px}
 .seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--bg)}
 .seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:9px;font-size:15px;color:var(--pm)}
 .seg span.on{background:var(--w);color:var(--k);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -28,7 +28,7 @@ body{background:var(--page);color:var(--ink);font:400 16px/1.5 Geist,system-ui,s
 .per .seg span{flex:none;min-height:32px;padding:0 14px;font-size:14px;border-radius:8px}
 .per b{font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.1}
 .view{flex:1;display:flex;flex-direction:column}
-.st{flex:1;display:flex;flex-direction:column;justify-content:safe center;gap:26px;padding:16px 16px calc(16px + var(--subir,40px))}
+.st{flex:1;display:flex;flex-direction:column;justify-content:safe center;gap:26px;padding:16px 16px calc(16px + var(--subir,132px))}
 .tag{background:var(--w);border-radius:20px;padding:4px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12)}
 .f{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:6px 0 5px}
 .f+.f{border-top:1px solid var(--pl)}
@@ -79,8 +79,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563eb;outline-offse
  </div>
 </div></div></div>
 <div id="ctl">
- <div class="row"><label for="aire">Aire arriba</label><input type="range" id="aire" min="10" max="72" step="1" value="36"><output id="oa">36 px</output></div>
- <div class="row"><label for="subir">Subir la etiqueta</label><input type="range" id="subir" min="0" max="160" step="2" value="40"><output id="os">40 px</output></div>
+ <div class="row"><label for="aire">Aire arriba</label><input type="range" id="aire" min="10" max="72" step="1" value="51"><output id="oa">51 px</output></div>
+ <div class="row"><label for="subir">Subir la etiqueta</label><input type="range" id="subir" min="0" max="160" step="2" value="132"><output id="os">132 px</output></div>
  <p class="info" id="info"></p>
  <div class="btns"><button type="button" id="copy">Copiar los números</button><button type="button" id="reset">Lo publicado</button></div>
  <p id="msg" role="status"></p>
@@ -99,11 +99,11 @@ function apply() {
   $('oa').textContent = a + ' px'; $('os').textContent = u + ' px';
   const s = phone.getBoundingClientRect().height / H;
   const top = phone.querySelector('.top').getBoundingClientRect().bottom, tag = phone.querySelector('.tag').getBoundingClientRect().top;
-  $('info').textContent = `Gris entre la banda y la etiqueta: ${Math.round((tag - top) / s)} px (antes de hoy: 195 px). Lo publicado: aire 36, subir 40.`;
+  $('info').textContent = `Gris entre la banda y la etiqueta: ${Math.round((tag - top) / s)} px (antes de hoy: 195 px). Lo publicado: aire 51, subir 132.`;
   $('msg').textContent = '';
 }
 $('aire').addEventListener('input', apply); $('subir').addEventListener('input', apply);
-$('reset').addEventListener('click', () => { $('aire').value = 36; $('subir').value = 40; apply(); });
+$('reset').addEventListener('click', () => { $('aire').value = 51; $('subir').value = 132; apply(); });
 $('copy').addEventListener('click', async () => {
   const t = `Aire arriba ${$('aire').value} px, subir la etiqueta ${$('subir').value} px`;
   try { await navigator.clipboard.writeText(t); $('msg').textContent = 'Copiado: ' + t; }

@@ -51,13 +51,19 @@ test('Mes muestra el total del mes en curso; los datos sobreviven a recargar', a
   await p.locator('#per [data-p="mes"]').click();
   assert.equal(await p.locator('#tot').innerText(), want);
 });
-test('aire arriba: 36 px sobre las secciones, y la etiqueta no baja: el gris de en medio se reduce', async () => {
+test('aire arriba: 51 px sobre las secciones y la etiqueta 132 px más arriba (valores elegidos en el ajustador)', async () => {
   const p = await openApp(browser, { viewport: { width: 412, height: 831 } }); await p.waitForTimeout(400);
   const m = await p.evaluate(() => ({ tabs: document.getElementById('tabs').getBoundingClientRect().top,
     banda: document.querySelector('.top').getBoundingClientRect().bottom, tag: document.querySelector('.tag').getBoundingClientRect().top }));
-  assert.ok(m.tabs >= 36, JSON.stringify(m));
-  assert.ok(m.tag <= 325, JSON.stringify(m)); // antes 338
-  assert.ok(m.tag - m.banda <= 175, JSON.stringify(m)); // antes 195 px de gris
+  assert.equal(Math.round(m.tabs), 51, JSON.stringify(m));
+  const gris = m.tag - m.banda;
+  assert.ok(gris >= 110 && gris <= 125, JSON.stringify(m)); // el ajustador daba unos 117 px
+});
+test('abrir el teclado (la pantalla se hace más baja) no mueve la banda de arriba', async () => {
+  const p = await openApp(browser, { viewport: { width: 412, height: 831 } }); await p.waitForTimeout(300);
+  const before = await p.evaluate(() => document.querySelector('.top').getBoundingClientRect().height);
+  await p.setViewportSize({ width: 412, height: 450 }); await p.waitForTimeout(200);
+  assert.equal(await p.evaluate(() => document.querySelector('.top').getBoundingClientRect().height), before);
 });
 test('si un archivo de la app no carga, se avisa en vez de quedarse a medias', async () => {
   const context = await browser.newContext({ viewport: { width: 412, height: 870 }, locale: 'es-ES' });

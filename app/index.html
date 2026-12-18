@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="css/app.css">
 <script>
 // Si algo falla antes de que la app esté lista (un archivo que no llega o un error), se dice en vez de quedarse a medias.
+// Pantalla baja: se mira una vez al abrir (el teclado nunca está abierto entonces), para que la banda no salte.
+if (innerHeight < 640) document.documentElement.classList.add('bajo');
 (function () {
   function fail(e) {
     if (document.documentElement.dataset.ready) return;
